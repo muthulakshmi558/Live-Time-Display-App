@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">⏰ Live Time Display</h2>
+
+<div class="card shadow-sm mx-auto" style="max-width: 300px;">
+  <div class="card-body">
+    <h4>Current Time</h4>
+    <span id="timeBadge" class="badge bg-secondary fs-4 p-3">--:--:--</span>
+  </div>
+</div>
+
+<script>
+async function fetchTime() {
+  const res = await fetch("/api/time");
+  const data = await res.json();
+  const timeBadge = document.getElementById("timeBadge");
+
+  timeBadge.innerText = data.time;
+
+  // Animate update
+  timeBadge.classList.add("time-update");
+  setTimeout(() => timeBadge.classList.remove("time-update"), 300);
+}
+
+// Call every second
+setInterval(fetchTime, 1000);
+
+// Load immediately on page start
+fetchTime();
+</script>
+{% endblock %}
